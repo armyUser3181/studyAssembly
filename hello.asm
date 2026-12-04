@@ -1,5 +1,6 @@
 section .rodata
-    msg db "hello", 10, 0
+msg db "hello", 10, 0
+msg_num db "count: %d", 10, 0
 
 section .rodata
 
@@ -8,7 +9,6 @@ v1 dq 32
 v2 dq 64
 v3 dq 32
 va dq 32, 32, 32, 32
-va_len edq ( $ - va ) / 8
 
 section .bss
 
@@ -29,7 +29,10 @@ main:
     xor eax, eax
     call printf
     xor eax, eax
-
+    lea rdi, [msg_num]
+    mov rsi, rax
+    call printf
+    xor eax, eax
     pop rbp
     ret
 
