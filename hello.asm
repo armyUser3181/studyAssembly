@@ -1,7 +1,9 @@
 default rel
 
 section .rodata
-    msg db "hello", 10, 0
+    msg_hello db "hello", 10, 0
+    msg_input db "enter: ", 10, 0
+    msg_output db "%s", 10, 0
     msg_num db "count: %d", 10, 0
 
 section .rodata
@@ -26,13 +28,26 @@ main:
     push rbp
     mov rbp, rsp
 
-    lea rdi, [msg]
-    
+    lea rdi, [msg_hello]
     xor eax, eax
     call printf
-    lea rdi, [msg]
+    lea rdi, [msg_input]
     xor eax, eax
     call printf
+    xor eax, eax
+    lea rdi, [msg_output]
+    lea rsi, [buffer]
+    xor al, al
+    inc al
+    call scanf
+
+    xor eax, eax
+    lea rdi, [msg_output]
+    lea rsi, [buffer]
+    xor al, al
+    inc al
+    call printf
+
     lea rdi, [msg_num]
     mov rsi, rax
     xor al, al
