@@ -10,7 +10,7 @@ section .rodata
     fmt_int db "%d", 0
     cha_space db " ", 0
     cha_line db 10, 0
-    fmt_cil db "<[%d] [%c]> ", 0
+    fmt_cil db "<[%3d] [%c]> ", 0
 section .rodata
 
 section .data
@@ -36,7 +36,7 @@ main:
 
     lea rdi, [msg_hello]
     xor eax, eax
-    call byte_print
+    call printf
     lea rdi, [msg_input]
     xor eax, eax
     call printf
@@ -53,6 +53,11 @@ main:
     xor al, al
     inc al
     call printf
+
+    xor eax, eax
+    lea rdi, [buffer]
+    xor al, al
+    call byte_print
 
     lea rdi, [msg_num]
     mov rsi, rax
@@ -100,7 +105,7 @@ byte_print: ; print rdi
     xor al, al
     inc qword [rsp]
     mov rax, [rsp]
-    and rax, 3
+    and rax, 7
     cmp rax, 0
     jnz not_line
     lea rdi, [cha_line]
@@ -120,7 +125,6 @@ byte_print: ; print rdi
     mov rsp, rbp
     pop rbp
     ret
-
 
 
 
