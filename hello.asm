@@ -77,7 +77,7 @@ caller:
     pop rbp
     ret
 
-byte_print:
+byte_print: ; print rdi
     push rbp
     mov rbp, rsp
     xor rax, rax
@@ -120,6 +120,7 @@ byte_print:
     mov rsp, rbp
     pop rbp
     ret
+
 
 
 
