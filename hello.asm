@@ -10,9 +10,8 @@ section .rodata
     fmt_int db "%d", 0
     cha_space db " ", 0
     cha_line db 10, 0
-    fmt_cil db "<[%3d] [%c]> ", 0
+    fmt_cil db "<[%3x] [%c]> ", 0
     fmt_clear db 27, 91, 50, 74, 27, 91, 49, 59, 49, 72, 0
-section .rodata
 
 section .data
     v1 dq 32
@@ -34,52 +33,6 @@ extern scanf
 main:
     push rbp
     mov rbp, rsp
-
-    lea rdi, [msg_hello]
-    xor eax, eax
-    call printf
-    lea rdi, [msg_input]
-    xor eax, eax
-    call printf
-    xor eax, eax
-    lea rdi, [fmt_line]
-    lea rsi, [buffer]
-    xor al, al
-    inc al
-    call scanf
-
-    call clear_print
-
-    xor eax, eax
-    lea rdi, [msg_s]
-    lea rsi, [buffer]
-    xor al, al
-    inc al
-    call printf
-
-    xor eax, eax
-    lea rdi, [buffer]
-    xor al, al
-    call byte_print
-
-    lea rdi, [msg_num]
-    mov rsi, rax
-    xor al, al
-    inc al
-    xor eax, eax
-    lea rbx, [printf]
-    mov [vp], rbx
-    call caller
-    xor eax, eax
-
-    mov rdi, buffer
-    mov rsi, msg_hello
-    mov rcx, 13
-    call smemcpy
-
-    mov rdi, buffer
-    xor rax, rax
-    call printf
 
     mov rsp, rbp
     pop rbp
@@ -149,55 +102,71 @@ clear_print:
     pop rbp
     ret
 
-smemcpy: ; rdi << rsi, len : rcx
+mymemcpy: ; rdi << rsi, len : rcx
     push rbp
     mov rbp, rsp
     push rdi
     push rsi
-    smemcpy_table:
+    .table:
     cmp rcx, 1
-    jc smemcpy_jump_zero
+    jc .zero
     cmp rcx, 2
-    jc smemcpy_jump_byte
+    jc .byte
     cmp rcx, 4
-    jc smemcpy_jump_word
+    jc .word
     cmp rcx, 8
-    jc smemcpy_jump_dword
-    smemcpy_jump_qword:
+    jc .dword
+    .qword:
     mov rdx, [rsi]
     mov [rdi], rdx
     add rsi, 8
     add rdi, 8
     sub rcx, 8
     cmp rcx, 8
-    jnc smemcpy_jump_qword
-    jmp smemcpy_table
-    smemcpy_jump_dword:
+    jnc .qword
+    .dword:
+    test rcx, 4
+    jz .word
     mov edx, [rsi]
     mov [rdi], edx
     add rsi, 4
     add rdi, 4
     sub rcx, 4
-    jmp smemcpy_table
-    smemcpy_jump_word:
+    .word:
+    test rcx, 2
+    jz .byte
     mov dx, [rsi]
     mov [rdi], dx
     add rsi, 2
     add rdi, 2
     sub rcx, 2
-    jmp smemcpy_table
-    smemcpy_jump_byte:
+    .byte:
+    test rcx, 1
+    jz .zero
     mov dl, [rsi]
     mov [rdi], dl
     inc rsi
     inc rdi
     dec rcx
-    jmp smemcpy_table
-    smemcpy_jump_zero:
+    .zero:
     pop rsi
     pop rdi
     mov rsp, rbp
     pop rbp
     ret
+
+mysputChar: ; rdi << rsi
+    push rbp
+    mov rbp, rsp
+    test [rsi], 0
+    jz .end
+
+    .end:
+    mov rsp, rbp
+    pop rbp
+    ret
+
+
+
 
 section .note.GNU-stack noalloc noexec nowrite progbits
