@@ -1,0 +1,4 @@
+    mov word rdx, [rsi]
+    mov word [rdi], rdx
+    add word rsi, 8
+    add word rdx, 8
