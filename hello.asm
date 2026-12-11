@@ -33,7 +33,8 @@ extern scanf
 main:
     push rbp
     mov rbp, rsp
-
+    xor rax, rax
+    mov rdi, msg_hello
     mov rsp, rbp
     pop rbp
     ret
@@ -158,7 +159,7 @@ mymemcpy: ; rdi << rsi, len : rcx
 mysputChar: ; rdi << rsi
     push rbp
     mov rbp, rsp
-    test [rsi], 0
+    test qword [rsi], 0
     jz .end
 
     .end:

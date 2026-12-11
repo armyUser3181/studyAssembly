@@ -2,3 +2,11 @@
     mov word [rdi], rdx
     add word rsi, 8
     add word rdx, 8
+
+  .loop_put:
+  call putchar
+  inc rbx
+  mov rdi, [msg0 + rbx]
+  and rdi, 255
+  test rdi, rdi
+  jnz .loop_put
